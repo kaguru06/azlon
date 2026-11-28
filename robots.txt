@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://azlonkenya.com/sitemap.xml
+Sitemap: https://www.azlonkenya.com/sitemap.xml
