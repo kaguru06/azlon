@@ -111,6 +111,29 @@
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade-up,.slide-in,.word,.reveal{opacity:1;transform:none}}
   </style>
   <link rel="stylesheet" href="festive.css">
+  <!-- Google Sans font and Google-style look for the review section -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    #reviews{font-family:'Google Sans',Roboto,Arial,sans-serif;color:#202124}
+    #reviews .gr-card{max-width:34rem;margin:0 auto;background:#fff;border:1px solid #dadce0;border-radius:16px;padding:28px 20px}
+    #reviews h2{font-weight:500;color:#202124}
+    #reviews .gr-sum{display:inline-flex;align-items:center;justify-content:center;gap:16px;margin:12px 0 14px}
+    #reviews .gr-num{font-size:3.75rem;line-height:1;font-weight:400;color:#202124}
+    #reviews .gr-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+    #reviews .gr-stars{position:relative;display:inline-block;font-family:Arial,sans-serif;font-size:1.6rem;line-height:1;letter-spacing:2px;color:#dadce0;white-space:nowrap}
+    #reviews .gr-stars>span{position:absolute;left:0;top:0;overflow:hidden;color:#fbbc04}
+    #reviews .gr-count{font-size:.95rem;color:#1a73e8}
+    #reviews .gr-sum:hover .gr-count{text-decoration:underline}
+    #reviews .gr-text{color:#5f6368;margin-bottom:20px}
+    #reviews .gr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    #reviews .gr-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 14rem;max-width:16rem;min-height:44px;padding:10px 20px;border-radius:9999px;border:1px solid #1a73e8;font-weight:500;font-size:.95rem;transition:background-color .2s,box-shadow .2s}
+    #reviews .gr-main{background:#1a73e8;color:#fff}
+    #reviews .gr-main:hover{background:#1765cc;box-shadow:0 1px 3px rgba(60,64,67,.3)}
+    #reviews .gr-alt{background:#fff;color:#1a73e8;border-color:#dadce0}
+    #reviews .gr-alt:hover{background:#f6fafe}
+  </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased font-sans">
   <div id="progress"></div>
@@ -399,21 +422,25 @@
   <!-- Google Reviews (links go straight to Google) -->
   <section id="reviews" class="py-12 bg-gray-50 border-t border-b border-gray-200 scroll-mt-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-2xl font-bold text-gray-900 sm:text-3xl mb-2">Our Google Reviews</h2>
-      <!-- Rating typed by hand: update these numbers when they change on Google (last checked 30 Nov 2026) -->
-      <a href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" aria-label="Rated 4.8 out of 5 from 23 Google reviews" style="display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin:4px 0 10px">
-        <span class="font-bold text-gray-900" style="font-size:2rem;line-height:1">4.8</span>
-        <span aria-hidden="true" style="position:relative;display:inline-block;font-size:1.6rem;line-height:1;letter-spacing:2px;color:#d1d5db;white-space:nowrap">&#9733;&#9733;&#9733;&#9733;&#9733;<span style="position:absolute;left:0;top:0;width:96%;overflow:hidden;color:#f59e0b">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
-        <span class="text-gray-600 font-bold">23 Google reviews</span>
-      </a>
-      <p class="text-gray-600 mb-6">Read what customers say about us on Google, or share your own experience.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" class="btn-zoom inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md">
-          <i class="fa-solid fa-star"></i> Read our Google reviews
+      <div class="gr-card">
+        <h2 class="text-2xl sm:text-3xl">Our Google Reviews</h2>
+        <!-- Rating typed by hand: update these numbers when they change on Google (last checked 30 Nov 2026) -->
+        <a class="gr-sum" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" aria-label="Rated 4.8 out of 5 from 23 Google reviews">
+          <span class="gr-num">4.8</span>
+          <span class="gr-col">
+            <span class="gr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;<span style="width:96%">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+            <span class="gr-count">23 Google reviews</span>
+          </span>
         </a>
-        <a href="https://search.google.com/local/writereview?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" class="btn-zoom inline-flex items-center justify-center gap-2 bg-white text-gray-800 border border-gray-200 font-bold px-6 py-3.5 rounded-xl shadow-md">
-          <i class="fa-solid fa-pen"></i> Review us on Google
-        </a>
+        <p class="gr-text">Read what customers say about us on Google, or share your own experience.</p>
+        <div class="gr-btns">
+          <a class="gr-btn gr-main" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-star"></i> Read our Google reviews
+          </a>
+          <a class="gr-btn gr-alt" href="https://search.google.com/local/writereview?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-pen"></i> Review us on Google
+          </a>
+        </div>
       </div>
     </div>
   </section>
