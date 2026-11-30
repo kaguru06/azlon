@@ -2,6 +2,14 @@
 (function () {
   var END = new Date('2027-01-02T23:59:59+03:00');
   if (new Date() > END) return;
+  // Browser tab icon: Santa hat for the season only.
+  Array.prototype.forEach.call(document.querySelectorAll('link[rel="icon"]'), function (old) { old.parentNode.removeChild(old); });
+  [['favicon-festive.svg', 'image/svg+xml'], ['favicon-festive-32.png', 'image/png', '32x32']].forEach(function (f) {
+    var link = document.createElement('link'); link.rel = 'icon'; link.href = f[0]; link.type = f[1];
+    if (f[2]) link.setAttribute('sizes', f[2]);
+    document.head.appendChild(link);
+  });
+
   function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; }
   function santa(src, cls) { var i = el('img', 'fz-santa ' + cls); i.src = src; i.alt = ''; return i; }
 
