@@ -53,3 +53,44 @@
   }
 
 })();
+
+/* Twinkling lights on the festive banner. Stops with the rest of the theme. */
+(function () {
+  if (new Date() > new Date('2027-01-02T23:59:59+03:00')) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var banner = document.querySelector('#home > .fz-banner'); if (!banner) return; // home page only
+  var img = banner.querySelector('img');
+  // [type, x, y, radius, surrounding colour]  0 bulb, 1 hanging lamp, 2 tree light, 3 sky star, 4 tree-top star
+  var DATA = {"w":{"size":[2272,464],"p":[[0,1359.0,26.7,8,[45,65,85]],[0,1388.7,50.7,6,[52,69,87]],[0,1416.0,49.3,6,[38,59,81]],[0,1455.7,70.7,8,[40,61,82]],[0,1490.0,69.3,6,[42,63,84]],[0,1538.7,57.3,10,[39,61,82]],[0,1577.0,48.3,10,[39,59,78]],[0,1618.3,57.3,10,[30,53,77]],[0,1690.7,71.0,9,[25,48,72]],[0,1745.7,4.0,7,[32,42,65]],[0,1783.7,83.3,9,[35,54,73]],[0,1843.7,70.7,10,[30,46,65]],[0,1891.0,86.0,7,[30,43,62]],[0,1931.0,118.3,10,[27,43,62]],[0,1989.3,134.0,7,[27,36,58]],[0,1964.3,24.0,9,[39,46,62]],[0,2011.7,33.3,9,[28,38,56]],[0,2027.0,95.0,7,[19,32,51]],[0,2073.3,100.7,9,[33,39,52]],[0,2151.0,51.7,9,[37,44,57]],[0,2151.0,96.0,10,[25,35,51]],[0,2189.3,52.3,10,[37,42,51]],[0,2219.3,25.0,10,[40,41,53]],[0,2259.0,66.7,10,[31,36,49]],[0,2227.7,100.0,7,[13,28,48]],[0,2227.7,131.7,7,[10,25,45]],[0,2228.3,161.7,7,[8,24,43]],[0,2103.0,70.0,6,[29,37,53]],[1,2103.7,155.0,17,[18,34,54]],[1,2228.3,236.0,21,[10,26,46]],[2,853.5,79.0,7,[168,123,84]],[2,802.5,146.0,9,[149,102,59]],[2,839.0,154.0,6,[130,84,41]],[2,866.0,157.5,6,[136,90,44]],[2,768.0,286.0,10,[151,72,40]],[2,780.0,336.0,9,[139,78,38]],[2,925.5,334.0,9,[152,95,46]],[2,832.5,395.0,9,[92,56,32]],[2,870.0,406.0,8,[115,73,37]],[2,880.0,190.0,10,[135,94,49]],[2,821.0,278.0,7,[120,65,35]],[2,871.0,342.5,8,[119,72,35]],[2,895.0,131.0,5,[129,103,95]],[3,751.0,76.0,5],[3,681.5,186.5,7],[3,920.0,131.5,6],[3,963.0,52.5,5],[3,1403.5,66,7],[3,1687,227,7],[4,835,15,30]]},"p":{"size":[1060,444],"p":[[2,804.0,146.0,9,[146,99,55]],[2,839.0,154.0,6,[129,84,41]],[2,866.0,157.5,6,[137,90,46]],[2,768.5,286.0,10,[151,71,40]],[2,779.0,336.0,9,[140,79,38]],[2,924.5,334.0,9,[151,95,44]],[2,833.5,395.0,9,[93,56,32]],[2,870.0,406.0,8,[115,73,37]],[2,879.0,190.0,10,[134,93,49]],[2,822.5,280.0,7,[117,64,35]],[2,871.0,342.5,8,[119,72,35]],[2,901.5,165.0,6,[143,115,100]],[3,751.0,76.0,5],[3,681.5,187.0,7],[3,920.0,131.5,6],[3,963.5,53.0,5],[4,835,14,30]]}};
+  var box = document.createElement('div'); box.className = 'fz-lights'; box.setAttribute('aria-hidden', 'true');
+  var stage = document.createElement('div'); box.appendChild(stage); banner.appendChild(box);
+  var current = '';
+  function rnd(i, a, b) { var v = Math.sin(i * 91.7 + 13.1) * 43758.5; return a + (v - Math.floor(v)) * (b - a); }
+  function fill(key) {
+    stage.innerHTML = '';
+    var set = DATA[key], W = set.size[0], H = set.size[1];
+    set.p.forEach(function (p, i) {
+      var type = p[0], dot = document.createElement('span');
+      dot.className = 'fz-l fz-l' + type;
+      dot.style.left = (p[1] / W * 100) + '%'; dot.style.top = (p[2] / H * 100) + '%';
+      dot.style.width = (p[3] * 2 / W * 100) + '%';
+      // String bulbs blink in three alternating groups, the rest at their own pace.
+      var time = type < 2 ? 2.4 : type === 4 ? 2.8 : rnd(i, 2.2, 4.6);
+      var delay = type < 2 ? -(i % 3) * 0.8 : -rnd(i + 7, 0, 5);
+      dot.style.setProperty('--t', time + 's'); dot.style.setProperty('--d', delay + 's');
+      if (p[4]) dot.style.setProperty('--c', p[4].join(','));
+      dot.innerHTML = (p[4] ? '<b></b>' : '') + '<i></i><u></u>';
+      stage.appendChild(dot);
+    });
+  }
+  function place() {
+    var bw = img.offsetWidth, bh = img.offsetHeight; if (!bw || !bh) return;
+    var key = (img.currentSrc || img.src).indexOf('phone') > -1 ? 'p' : 'w';
+    if (key !== current) { current = key; fill(key); }
+    var W = DATA[key].size[0], H = DATA[key].size[1], k = Math.max(bw / W, bh / H);
+    var pos = getComputedStyle(img).objectFit === 'cover' ? 0.35 : 0.5;
+    box.style.cssText = 'left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;width:' + bw + 'px;height:' + bh + 'px';
+    stage.style.cssText = 'position:absolute;width:' + W * k + 'px;height:' + H * k + 'px;left:' + (bw - W * k) / 2 + 'px;top:' + (bh - H * k) * pos + 'px';
+  }
+  img.addEventListener('load', place); window.addEventListener('resize', place); place();
+})();

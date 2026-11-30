@@ -44,3 +44,24 @@ header.fz-night #menu-btn:hover{background:rgba(255,255,255,.12)}
 /* Keep the banner from pushing the page too far down; the words stay in view */
 @media(min-width:641px){.fz-banner img{max-height:250px;object-fit:cover;object-position:50% 35%}}
 @media(min-width:1600px){.fz-banner img{max-height:340px}}
+
+/* Twinkling lights */
+.fz-lights{position:absolute;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 87%,transparent);mask-image:linear-gradient(to bottom,#000 87%,transparent)}
+.fz-l{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}
+.fz-l b,.fz-l i,.fz-l u{position:absolute;display:block;opacity:0;animation:var(--t) ease-in-out var(--d) infinite}
+/* switched off */
+.fz-l b{inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--c),.9) 45%,rgba(var(--c),.7) 65%,rgba(var(--c),0));animation-name:fzdim}
+.fz-l1 b{inset:-55% -35%}
+.fz-l2 b{inset:-25%;background:radial-gradient(closest-side,rgba(var(--c),.7) 30%,rgba(var(--c),0))}
+/* glow when on */
+.fz-l i{inset:-130%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.85),rgba(255,200,90,.35) 45%,rgba(255,190,70,0));mix-blend-mode:screen;animation-name:fzglow}
+/* star rays */
+.fz-l u{inset:-210%;mix-blend-mode:screen;animation-name:fzstar;
+ background:radial-gradient(ellipse 50% 2.6% at center,#fff,rgba(255,240,190,.75) 35%,transparent),radial-gradient(ellipse 2.6% 50% at center,#fff,rgba(255,240,190,.75) 35%,transparent),radial-gradient(circle at center,rgba(255,255,255,.95),transparent 9%)}
+.fz-l3 u{inset:-190%}
+.fz-l3 i{inset:-60%}
+.fz-l4 i{inset:-90%}
+.fz-l4 u{inset:-120%}
+@keyframes fzdim{0%,42%{opacity:0}52%,86%{opacity:1}96%,100%{opacity:0}}
+@keyframes fzglow{0%{opacity:.55}8%{opacity:1}42%{opacity:.6}52%,86%{opacity:0}100%{opacity:.55}}
+@keyframes fzstar{0%{opacity:0;transform:scale(.3) rotate(0)}10%{opacity:1;transform:scale(1) rotate(18deg)}30%,100%{opacity:0;transform:scale(.4) rotate(40deg)}}
