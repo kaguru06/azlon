@@ -179,13 +179,17 @@
     document.addEventListener('click', function(e) {
       var link = e.target.closest('a[href^="https://wa.me"], a[href^="tel:"]');
       if (link && typeof gtag === 'function') {
-        gtag('event', 'conversion', {
+        var lead = {
           'send_to': 'AW-782820309/vHlwCNzx340BENXHo_UC',
           'transport_type': 'beacon'
-        });
+        };
+        // Visitors from a Google ad carry a reference code (see ad-ref.js)
+        if (window.azlonAdRef) lead.transaction_id = window.azlonAdRef;
+        gtag('event', 'conversion', lead);
       }
     });
   </script>
+  <script src="ad-ref.js" defer></script>
   <script src="festive.js" defer></script>
 </body>
 </html>
