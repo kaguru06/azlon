@@ -65,3 +65,10 @@ header.fz-night #menu-btn:hover{background:rgba(255,255,255,.12)}
 @keyframes fzdim{0%,42%{opacity:0}52%,86%{opacity:1}96%,100%{opacity:0}}
 @keyframes fzglow{0%{opacity:.55}8%{opacity:1}42%{opacity:.6}52%,86%{opacity:0}100%{opacity:.55}}
 @keyframes fzstar{0%{opacity:0;transform:scale(.3) rotate(0)}10%{opacity:1;transform:scale(1) rotate(18deg)}30%,100%{opacity:0;transform:scale(.4) rotate(40deg)}}
+/* The owner chose to keep the banner lights blinking even when a device has animations turned off. */
+@media(prefers-reduced-motion:reduce){
+ .fz-lights .fz-l b,.fz-lights .fz-l i,.fz-lights .fz-l u{animation:var(--t) ease-in-out var(--d) infinite!important}
+ .fz-lights .fz-l b{animation-name:fzdim!important}
+ .fz-lights .fz-l i{animation-name:fzglow!important}
+ .fz-lights .fz-l u{animation-name:fzstar!important}
+}

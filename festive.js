@@ -57,7 +57,6 @@
 /* Twinkling lights on the festive banner. Stops with the rest of the theme. */
 (function () {
   if (new Date() > new Date('2027-01-02T23:59:59+03:00')) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var banner = document.querySelector('#home > .fz-banner'); if (!banner) return; // home page only
   var img = banner.querySelector('img');
   // [type, x, y, radius, surrounding colour]  0 bulb, 1 hanging lamp, 2 tree light, 3 sky star, 4 tree-top star
