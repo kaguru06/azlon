@@ -75,8 +75,8 @@
       dot.style.left = (p[1] / W * 100) + '%'; dot.style.top = (p[2] / H * 100) + '%';
       dot.style.width = (p[3] * 2 / W * 100) + '%';
       // String bulbs blink in three alternating groups, the rest at their own pace.
-      var time = type < 2 ? 2.4 : type === 4 ? 2.8 : rnd(i, 2.2, 4.6);
-      var delay = type < 2 ? -(i % 3) * 0.8 : -rnd(i + 7, 0, 5);
+      var time = type < 2 ? 4.2 : type === 4 ? 4.8 : rnd(i, 3.5, 6.2);
+      var delay = type < 2 ? -(i % 3) * 1.4 : -rnd(i + 7, 0, 6.2);
       dot.style.setProperty('--t', time + 's'); dot.style.setProperty('--d', delay + 's');
       if (p[4]) dot.style.setProperty('--c', p[4].join(','));
       dot.innerHTML = (p[4] ? '<b></b>' : '') + '<i></i><u></u>';

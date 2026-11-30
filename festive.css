@@ -54,17 +54,17 @@ header.fz-night #menu-btn:hover{background:rgba(255,255,255,.12)}
 .fz-l1 b{inset:-55% -35%}
 .fz-l2 b{inset:-25%;background:radial-gradient(closest-side,rgba(var(--c),.7) 30%,rgba(var(--c),0))}
 /* glow when on */
-.fz-l i{inset:-130%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.85),rgba(255,200,90,.35) 45%,rgba(255,190,70,0));mix-blend-mode:screen;animation-name:fzglow}
+.fz-l i{inset:-115%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.85),rgba(255,200,90,.35) 45%,rgba(255,190,70,0));mix-blend-mode:screen;animation-name:fzglow}
 /* star rays */
-.fz-l u{inset:-210%;mix-blend-mode:screen;animation-name:fzstar;
+.fz-l u{inset:-160%;mix-blend-mode:screen;animation-name:fzstar;
  background:radial-gradient(ellipse 50% 2.6% at center,#fff,rgba(255,240,190,.75) 35%,transparent),radial-gradient(ellipse 2.6% 50% at center,#fff,rgba(255,240,190,.75) 35%,transparent),radial-gradient(circle at center,rgba(255,255,255,.95),transparent 9%)}
-.fz-l3 u{inset:-190%}
+.fz-l3 u{inset:-155%}
 .fz-l3 i{inset:-60%}
 .fz-l4 i{inset:-90%}
-.fz-l4 u{inset:-120%}
-@keyframes fzdim{0%,42%{opacity:0}52%,86%{opacity:1}96%,100%{opacity:0}}
-@keyframes fzglow{0%{opacity:.55}8%{opacity:1}42%{opacity:.6}52%,86%{opacity:0}100%{opacity:.55}}
-@keyframes fzstar{0%{opacity:0;transform:scale(.3) rotate(0)}10%{opacity:1;transform:scale(1) rotate(18deg)}30%,100%{opacity:0;transform:scale(.4) rotate(40deg)}}
+.fz-l4 u{inset:-100%}
+@keyframes fzdim{0%,35%{opacity:0}55%,76%{opacity:.72}95%,100%{opacity:0}}
+@keyframes fzglow{0%{opacity:.35}18%{opacity:.75}55%,76%{opacity:0}100%{opacity:.35}}
+@keyframes fzstar{0%{opacity:0;transform:scale(.5) rotate(0)}18%{opacity:.75;transform:scale(1) rotate(12deg)}42%,100%{opacity:0;transform:scale(.6) rotate(16deg)}}
 /* The owner chose to keep the banner lights blinking even when a device has animations turned off. */
 @media(prefers-reduced-motion:reduce){
  .fz-lights .fz-l b,.fz-lights .fz-l i,.fz-lights .fz-l u{animation:var(--t) ease-in-out var(--d) infinite!important}
