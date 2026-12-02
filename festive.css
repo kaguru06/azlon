@@ -3,7 +3,7 @@
 .fz-santa-left{position:absolute;left:8px;top:calc(var(--fz-banner,0px) + 8px);width:clamp(150px,13vw,250px);z-index:9}
 .fz-santa-right{position:fixed;right:6px;bottom:78px;width:clamp(140px,11.5vw,230px);z-index:45}
 #home.fz-hero{padding-top:0}
-#home.fz-hero>.relative{padding-top:28px}
+#home.fz-hero>.relative{padding-top:84px}
 @media(min-width:1024px){#home.fz-hero>.relative{padding-left:clamp(175px,15vw,280px);padding-right:clamp(160px,12.5vw,240px);max-width:none;margin:0}
  #home.fz-hero>.relative>.grid{max-width:1180px;margin:0 auto}}
 @media(min-width:1024px) and (max-width:1899px){#home.fz-hero h1{font-size:3rem;line-height:1.15}}
@@ -77,3 +77,20 @@ header.fz-night #menu-btn:hover{background:rgba(255,255,255,.12)}
 }
 
 @media(max-width:640px){.fz-lights{-webkit-mask-image:linear-gradient(to bottom,#000 96%,transparent);mask-image:linear-gradient(to bottom,#000 96%,transparent)}}
+
+
+/* ===== Home page redesign (festive): banner + navy and gold hero ===== */
+.fz-banner-home img{max-width:2400px;max-height:none;object-fit:fill;-webkit-mask-image:none;mask-image:none}
+.fz-banner-home .fz-lights{-webkit-mask-image:none;mask-image:none}
+@media(min-width:641px){.fz-banner-home img{max-height:none;object-fit:fill}}
+@media(min-width:2401px){.fz-banner-home img{-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}}
+#home.fz-hero{background-image:linear-gradient(180deg,rgba(6,22,46,.95) 0%,rgba(8,34,70,.84) 50%,rgba(7,28,58,.93) 100%),url('machine.jpg')!important;padding-bottom:5.5rem}
+#home.fz-hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(34px,5vw,70px);z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 20C300 62 700 6 1200 36V70H0Z' fill='%2314532d'/%3E%3Cpath d='M0 8C300 50 700 -6 1200 24' fill='none' stroke='%23e8bd5a' stroke-width='3'/%3E%3Cpath d='M0 15C300 57 700 1 1200 31' fill='none' stroke='%2316a34a' stroke-width='9'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#home.fz-hero .hero-tag{background:#15803d;color:#fff;border-color:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#home.fz-hero .hero-tag span{background:#fff}
+#home.fz-hero #hero-title .shine{background:linear-gradient(90deg,#f6d77a,#fff3c4,#e5ad3c,#f6d77a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#home.fz-hero .hero-btn-main{background:linear-gradient(180deg,#f8dc84,#dba73c)!important;color:#1d1503!important;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+#home.fz-hero .hero-btn-main:after{content:"\00a0\2192"}
+#home.fz-hero .hero-btn-alt{border-radius:999px;border-color:rgba(232,189,90,.55)}
+#home.fz-hero .hero-card{background:rgba(255,255,255,.08);border-color:rgba(232,189,90,.28)}
+@media(max-width:1023px){#home.fz-hero>.relative{padding-top:84px}.fz-santa-left{top:calc(var(--fz-banner,0px) + 12px)}}

@@ -140,6 +140,14 @@
     #reviews .gr-alt{background:#fff;color:#1a73e8;border-color:#dadce0}
     #reviews .gr-alt:hover{background:#f6fafe}
   </style>
+  <style>
+    /* Hero picture of the bags */
+    .hero-right{display:flex;flex-direction:column;gap:22px;min-width:0}
+    .hero-bags{position:relative;margin:0 auto;width:100%;max-width:640px}
+    .hero-bags:before{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(6px)}
+    .hero-bags img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+    @media(min-width:1024px){.hero-card{max-width:560px;margin:0 auto;width:100%}}
+  </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased font-sans">
   <div id="progress"></div>
@@ -205,7 +213,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div class="space-y-6 text-center lg:text-left">
-          <div class="fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold tracking-wide border border-white/10">
+          <div class="hero-tag fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold tracking-wide border border-white/10">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Direct Manufacturer
           </div>
 
@@ -218,16 +226,20 @@
           </p>
 
           <div style="animation-delay:1.1s" class="fade-up flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-            <a href="#catalog" class="btn-zoom bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg text-center">
+            <a href="#catalog" class="hero-btn-main btn-zoom bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg text-center">
               Explore Products &amp; Sizes
             </a>
-            <a href="https://wa.me/254724311026" target="_blank" rel="noopener noreferrer" class="btn-zoom bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-7 py-3.5 rounded-xl text-center flex items-center justify-center gap-2 backdrop-blur">
+            <a href="https://wa.me/254724311026" target="_blank" rel="noopener noreferrer" class="hero-btn-alt btn-zoom bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-7 py-3.5 rounded-xl text-center flex items-center justify-center gap-2 backdrop-blur">
               <i class="fa-brands fa-whatsapp text-lg"></i> Chat Sales Representative
             </a>
           </div>
         </div>
 
-        <div class="slide-in bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-5">
+        <div class="hero-right">
+        <div class="hero-bags fade-up" style="animation-delay:.5s">
+          <img src="hero-bags.webp" width="1013" height="396" alt="Azlon Limited non woven shopping bags (uhuru bags) in green, red, black, pink and blue, with a laundry bag and a suit bag" decoding="async">
+        </div>
+        <div class="hero-card slide-in bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-5">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl font-bold">
               <i class="fa-solid fa-circle-check"></i>
@@ -248,6 +260,7 @@
               <span class="text-xs text-gray-300">Duvet Bags &amp; Suit Bags</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
