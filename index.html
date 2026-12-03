@@ -115,47 +115,6 @@
     .btn-zoom:active { transform: scale(0.96); }
 
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade-up,.slide-in,.word,.reveal{opacity:1;transform:none}}
-  
-    /* ===== Design polish (look only, no wording changes) ===== */
-    html{-webkit-text-size-adjust:100%}
-    /* 1. Easier to tap and read */
-    a[href^="https://wa.me"],a[href^="tel:"],a[href^="mailto:"],.gr-btn,.filter-btn,#menu-btn{min-height:44px}
-    a[href^="https://wa.me"],.gr-btn,.filter-btn{display:inline-flex;align-items:center;justify-content:center}
-    #menu-btn{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
-    footer a[href^="tel:"],footer a[href^="mailto:"],#location a[href^="tel:"],#location a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px;padding:.25rem 0}
-    .text-xs{font-size:.875rem;line-height:1.35rem}
-    .text-\[11px\]{font-size:.75rem}
-    #home .hero-card p.text-xs,#home .hero-card span.text-xs{color:#e5e7eb}
-    #home .hero-card{background:rgba(5,20,35,.55)}
-    section.bg-brand-900 p.text-xs{font-size:.9rem;color:#d1fae5}
-    .text-gray-600{color:#4b5563}
-    /* keyboard focus */
-    a:focus-visible,button:focus-visible{outline:3px solid #f5c542;outline-offset:3px;border-radius:.5rem}
-    /* 4. Polish */
-    .product-card{box-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.12)}
-    .product-card:hover{box-shadow:0 18px 36px -14px rgba(22,163,74,.35)}
-    #catalog h2,#about h2,#reviews h2,#location h2{position:relative;padding-bottom:.9rem}
-    #catalog h2::after,#about h2::after,#reviews h2::after,#location h2::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,#d4a017,#f5c542);transform:translateX(-50%)}
-    .btn-zoom:active{transform:scale(.97)}
-    .fixed.bottom-5.right-5 a{min-height:56px;padding:.8rem 1.1rem;box-shadow:0 10px 25px -5px rgba(5,80,40,.55),0 0 0 4px rgba(255,255,255,.9)}
-    .fixed.bottom-5.right-5 a i{font-size:1.9rem}
-    .fixed.bottom-5.right-5 a span{font-size:.9rem}
-    /* 3. Two products per row on phones */
-    @media (max-width:639px){
-      #catalog{padding-top:3rem;padding-bottom:3rem}
-      #catalog .grid.gap-8{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-      #catalog .product-card .h-80{height:11.5rem;padding:.4rem}
-      #catalog .product-card .p-6{padding:.75rem}
-      #catalog .product-card h3{font-size:1rem;line-height:1.3rem;margin-bottom:.35rem}
-      #catalog .product-card p.text-sm{font-size:.85rem;line-height:1.25rem;margin-bottom:.6rem}
-      #catalog .product-card a[href^="https://wa.me"]{max-width:100%;width:100%;padding:.5rem .4rem;font-size:.85rem;gap:.35rem}
-      #catalog .product-card .absolute{top:.4rem;right:.4rem;font-size:.75rem;padding:.15rem .45rem}
-      .fixed.bottom-5.right-5{bottom:.9rem;right:.9rem}
-    }
-    @media (prefers-reduced-motion:reduce){
-      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-      .fade-up,.slide-in{opacity:1!important;transform:none!important}
-    }
   </style>
   <link rel="stylesheet" href="festive.css">
   <!-- Google Sans font and Google-style look for the review section -->
@@ -308,31 +267,6 @@
   </section>
 
   <!-- Value Proposition Banner -->
-  <section id="reviews" class="py-12 bg-gray-50 border-t border-b border-gray-200 scroll-mt-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="gr-card">
-        <h2 class="text-2xl sm:text-3xl">Our Google Reviews</h2>
-        <!-- Rating typed by hand: update these numbers when they change on Google (last checked 30 Nov 2026) -->
-        <a class="gr-sum" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" aria-label="Rated 4.8 out of 5 from 23 Google reviews">
-          <span class="gr-num">4.8</span>
-          <span class="gr-col">
-            <span class="gr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;<span style="width:96%">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
-            <span class="gr-count">23 Google reviews</span>
-          </span>
-        </a>
-        <p class="gr-text">Read what customers say about us on Google, or share your own experience.</p>
-        <div class="gr-btns">
-          <a class="gr-btn gr-main" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-star"></i> Read our Google reviews
-          </a>
-          <a class="gr-btn gr-alt" href="https://search.google.com/local/writereview?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-pen"></i> Review us on Google
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="bg-brand-900 text-white py-8 border-y border-brand-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-4 gap-6 text-center">
@@ -378,7 +312,7 @@
         <!-- Size #15 -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-15.jpg" width="405" height="900" alt="Azlon #15 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="bag-15.jpg" alt="Azlon #15 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Size #15</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -393,7 +327,7 @@
         <!-- Size #15 Ultra White -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-15-ultra-white.jpg" width="406" height="900" alt="Azlon #15 Ultra White Non Woven Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="bag-15-ultra-white.jpg" alt="Azlon #15 Ultra White Non Woven Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">#15 Ultra White</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -408,7 +342,7 @@
         <!-- Size #22 -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-22.jpg" width="405" height="900" alt="Azlon #22 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="bag-22.jpg" alt="Azlon #22 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Size #22</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -423,7 +357,7 @@
         <!-- Size #22 Heavy -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-22-heavy.jpg" width="405" height="900" alt="Azlon #22 Heavy Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="bag-22-heavy.jpg" alt="Azlon #22 Heavy Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-emerald-700 text-white text-xs font-bold px-2.5 py-1 rounded shadow">#22 Heavy</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -438,7 +372,7 @@
         <!-- Size #25 -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-25.jpg" width="405" height="900" alt="Azlon #25 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="bag-25.jpg" alt="Azlon #25 Non Woven Shopping Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Size #25</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -453,7 +387,7 @@
         <!-- Size #28 -->
         <div class="product-card shopping bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="bag-28.jpg" width="405" height="900" alt="Azlon #28 Non Woven Shopping Bag" loading="lazy" class="img-zoom big w-full h-full object-contain object-center">
+            <img src="bag-28.jpg" alt="Azlon #28 Non Woven Shopping Bag" loading="lazy" class="img-zoom big w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Size #28</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -474,7 +408,7 @@
         <!-- Duvet Bag -->
         <div class="product-card specialty bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="duvet-bag.jpg" width="807" height="784" alt="Azlon Duvet Laundry Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="duvet-bag.jpg" alt="Azlon Duvet Laundry Bag" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Duvet Cover</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -489,7 +423,7 @@
         <!-- Suit Bag -->
         <div class="product-card specialty bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-80 bg-white overflow-hidden relative p-3">
-            <img src="suit-bag.jpg" width="737" height="784" alt="Azlon Suit Laundry Bag Cover" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
+            <img src="suit-bag.jpg" alt="Azlon Suit Laundry Bag Cover" loading="lazy" class="img-zoom w-full h-full object-contain object-center">
             <span class="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow">Suit Cover</span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between text-center">
@@ -505,7 +439,30 @@
   </section>
 
   <!-- Google Reviews (links go straight to Google) -->
-
+  <section id="reviews" class="py-12 bg-gray-50 border-t border-b border-gray-200 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="gr-card">
+        <h2 class="text-2xl sm:text-3xl">Our Google Reviews</h2>
+        <!-- Rating typed by hand: update these numbers when they change on Google (last checked 30 Nov 2026) -->
+        <a class="gr-sum" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer" aria-label="Rated 4.8 out of 5 from 23 Google reviews">
+          <span class="gr-num">4.8</span>
+          <span class="gr-col">
+            <span class="gr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;<span style="width:96%">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+            <span class="gr-count">23 Google reviews</span>
+          </span>
+        </a>
+        <p class="gr-text">Read what customers say about us on Google, or share your own experience.</p>
+        <div class="gr-btns">
+          <a class="gr-btn gr-main" href="https://search.google.com/local/reviews?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-star"></i> Read our Google reviews
+          </a>
+          <a class="gr-btn gr-alt" href="https://search.google.com/local/writereview?placeid=ChIJbW8E8r1ALxgRjWypOg3AqEs" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-pen"></i> Review us on Google
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Factory Info -->
   <section id="about" class="py-16 bg-gray-100 border-t border-gray-200 scroll-mt-20">
